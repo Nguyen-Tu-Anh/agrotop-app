@@ -4,18 +4,26 @@ Dự án dùng Next.js 16.4.6, React 19.3.1 và Node.js từ 20.9.0. `npm run de
 
 Front-end và Back-end Spring được hợp nhất bằng Next.js App Router. API chạy trên Node.js và kết nối trực tiếp MySQL bằng `mysql2`; không cần tiến trình Java.
 
-## Chạy với MySQL hiện có
+## Chạy với MySQL qua SSH
 
-Dự án kết nối MySQL tại `localhost:3306`, database `agrotop_dev`. Tên đăng nhập, mật khẩu và khóa JWT nằm trong `.env.local` trên máy; chúng không được đưa lên GitHub.
+Kết nối theo cấu hình MySQL Workbench: SSH tới `103.90.226.164:22`, tài khoản SSH `root`; MySQL trên server ở `127.0.0.1:3306`. Ứng dụng local dùng `127.0.0.1:33306` qua đường hầm SSH, database `agrotop_dev` (theo tên database đã cung cấp). Tên đăng nhập, mật khẩu và khóa JWT nằm trong `.env.local` trên máy; chúng không được đưa lên GitHub.
 
-Trên máy mới, cài Node.js từ 20.9.0, bật MySQL, rồi chuẩn bị cấu hình:
+Trên máy mới, cài Node.js từ 20.9.0 và SSH client, rồi chuẩn bị cấu hình:
 
 ```bash
 npm ci
 cp .env.example .env.local
 ```
 
-Điền thông tin MySQL của bạn và tạo `JWT_SECRET` như hướng dẫn phần cấu hình. Với database hiện có, kiểm tra cấu trúc trước khi chạy:
+Điền thông tin MySQL và tạo `JWT_SECRET` như hướng dẫn phần cấu hình. Để dùng SSH, đặt `DB_HOST=127.0.0.1`, `DB_PORT=33306`, `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_DB_HOST=127.0.0.1`, `SSH_DB_PORT=3306`. Giữ `DATABASE_URL` trống. Có thể đặt `SSH_KEY_FILE` nếu dùng khóa riêng; không đưa khóa hoặc mật khẩu vào Git.
+
+Trong Terminal thứ nhất chạy và giữ cửa sổ mở:
+
+```bash
+npm run db:tunnel
+```
+
+Nếu được hỏi mật khẩu, nhập mật khẩu SSH. Khóa máy chủ SSH phải được xác minh và có trong `~/.ssh/known_hosts`; lệnh không bỏ qua kiểm tra khóa. Ở Terminal thứ hai, kiểm tra database rồi khởi động ứng dụng:
 
 ```bash
 npm run db:check

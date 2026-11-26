@@ -21,7 +21,8 @@
     "db:local:stop": "node scripts/local-mysql.mjs stop",
     "db:local:status": "node scripts/local-mysql.mjs status",
     "uploads:recover": "node scripts/recover-images.mjs",
-    "verify:local": "node scripts/verify-local.mjs"
+    "verify:local": "node scripts/verify-local.mjs",
+    "db:tunnel": "node scripts/db-tunnel.mjs"
   },
   "dependencies": {
     "@next/env": "16.4.6",
