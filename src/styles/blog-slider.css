@@ -1,0 +1,59 @@
+.button-pre-custom{
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--motion-base) var(--motion-ease), transform var(--motion-base) var(--motion-ease);
+  position: absolute;
+  top: 50%;
+  left: -50px;
+  transform: translateY(-50%) translateX(8px);
+  z-index: 10;
+  cursor: pointer;
+}
+
+.button-next-custom{
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--motion-base) var(--motion-ease), transform var(--motion-base) var(--motion-ease);
+  position: absolute;
+  top: 50%;
+  right: -50px;
+  transform: translateY(-50%) translateX(-8px);
+  z-index: 10;
+  cursor: pointer;
+}
+
+@media (max-width: 1350px) {
+  .button-pre-custom,
+  .button-next-custom {
+    display: none;
+  }
+}
+
+.testt:hover .button-pre-custom{
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+}
+
+.testt:hover .button-next-custom{
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+}
+
+.swiper-pagination{
+  position: relative !important;
+  display: none;
+}
+
+@media (max-width: 1350px) {
+  .swiper-pagination {
+    display: block;
+  }
+}
+
+.swiper-pagination-bullet{
+  width: 10px;
+  height: 10px;
+  background-color: #80B500;
+}

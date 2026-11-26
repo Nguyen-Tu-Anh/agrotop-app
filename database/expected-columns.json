@@ -1,0 +1,13 @@
+{
+  "category": ["id", "name", "description", "is_active"],
+  "company": ["id", "name", "is_parent", "address", "phone", "email", "is_active", "parent_id"],
+  "ingredient": ["id", "name", "description", "is_active", "coming_soon", "created_at", "updated_at", "category_id"],
+  "product": ["id", "name", "code", "description", "composition", "application", "manual", "preservative", "note", "price", "is_active", "is_hot", "created_at", "updated_at", "category_id", "company_id", "ingredient_id"],
+  "capacity": ["id", "volume"], "shell_type": ["id", "name"],
+  "product_variant": ["id", "product_id", "shell_type_id", "capacity_id", "price", "stock"],
+  "topic": ["id", "name", "description", "active", "created_at", "updated_at", "version"],
+  "article": ["id", "title", "slug", "summary", "content", "author", "thumbnail_url", "views", "topic_id", "active", "created_at", "updated_at", "version"],
+  "tag": ["id", "name", "description"], "article_tags": ["article_id", "tag_id"],
+  "image": ["id", "name", "path", "is_active", "numerical_order", "product_id", "category_id", "company_id", "article_id"],
+  "user": ["id", "user_name", "password", "is_active", "role"]
+}

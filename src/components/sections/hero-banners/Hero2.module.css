@@ -1,0 +1,4 @@
+.customBorder:hover {
+  border-left-width: 4px;
+  transition: border-left-width 0.2s;
+} 

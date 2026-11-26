@@ -1,0 +1,98 @@
+/* Core page layouts can shrink without hiding genuine overflow problems. */
+.catalog-products-grid > *,
+.company-cards-grid > *,
+.ltn__shop-details-area .row > *,
+.ltn__blog-area .row > * { min-width: 0; }
+.product-description-body :is(iframe, video),
+.ltn__page-details-inner :is(img, iframe, video) { max-width: 100%; }
+.shop-details-info { overflow-wrap: anywhere; }
+.company-filter-select {
+  display: block;
+  width: clamp(110px, 15vw, 170px);
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 28px 8px 12px;
+  margin: 0;
+  border: 1px solid #dce7cd;
+  border-radius: var(--control-radius);
+  background-color: #fff;
+  color: #486326;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+.refined-pagination ul { flex-wrap: wrap; }
+.refined-pagination ul li.pagination-narrow { display: none; }
+.header-search-trigger .for-search-close { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); }
+
+@media (max-width: 991px) {
+  /* 16px inputs prevent automatic focus zoom on iOS. */
+  .body-wrapper :is(input, textarea, select),
+  .body-wrapper .product-quantity input,
+  .body-wrapper :is(.header-search-2, .header-search-1-form) input,
+  .body-wrapper .footer-feedback-form :is(input, textarea) { font-size: 16px; }
+  .body-wrapper .site-header-bar .header-icon-control { width: 44px; }
+  .catalog-sidebar-column {
+    max-height: calc(var(--catalog-filter-viewport-height, 100dvh) - var(--catalog-filter-panel-top, 130px) - 16px - env(safe-area-inset-bottom, 0px));
+  }
+  .body-wrapper .ltn__shop-details-area .ltn__right-sidebar { margin-top: 32px; }
+  .body-wrapper .modal-dialog { max-width: calc(100% - 24px); margin: 12px auto; }
+  .body-wrapper .modal-body { padding: 20px; overflow-wrap: anywhere; }
+  .body-wrapper .modal-content { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+  .body-wrapper .modal-header { position: sticky; top: 0; z-index: 2; flex-shrink: 0; background: #fff; }
+  .body-wrapper .ltn__contact-address-item { overflow-wrap: anywhere; }
+  .body-wrapper .ltn__page-details-inner { overflow-wrap: anywhere; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .site-footer .footer-panel:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  /* At most three page numbers, with comfortably sized previous/next controls. */
+  .refined-pagination ul li.pagination-wide { display: none; }
+  .refined-pagination ul li.pagination-narrow { display: block; }
+  .refined-pagination ul { gap: 4px; }
+  .refined-pagination button { width: 44px; height: 44px; font-size: 14px; }
+  .body-wrapper .catalog-products-grid .product-info { padding: 14px 10px; }
+  .body-wrapper .catalog-products-grid .product-title { -webkit-line-clamp: 2; min-height: 40px; line-height: 20px; overflow-wrap: anywhere; }
+  .body-wrapper .contact-form-box { padding: 24px 16px; }
+  .body-wrapper .contact-form-box .btn { max-width: 100%; white-space: normal; }
+  .site-footer .footer-panel { padding: 18px; }
+  .site-footer .footer-panel :is(p, a, span) { overflow-wrap: anywhere; }
+  .body-wrapper .catalog-sidebar-column .sidebar { padding: 10px; }
+  .body-wrapper .ltn__shop-details-area .ltn__breadcrumb-list ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .body-wrapper .ltn__shop-details-area .ltn__breadcrumb-list li { margin: 0; }
+}
+@media (max-height: 480px) and (max-width: 991px) {
+  .catalog-mobile-filter-heading { padding: 6px 12px; }
+  .body-wrapper .modal-dialog { margin-top: 8px; margin-bottom: 8px; }
+  .body-wrapper .modal-content { max-height: calc(100dvh - 16px); }
+}
+
+@media (max-width: 767px) {
+  .ltn__shop-details-area .modal-product-info.shop-details-info {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .body-wrapper .ltn__header-middle-area .header-search-1-form {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    z-index: 10001;
+    width: auto;
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
+    padding: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 20px;
+    background: #f8fbf3;
+    transform: none;
+    box-shadow: var(--surface-shadow);
+  }
+  .body-wrapper .ltn__header-middle-area .header-search-1-form form { height: 56px; margin: 0; }
+  .body-wrapper .ltn__header-middle-area .header-search-1-form input { height: 44px; padding: 0 8px; font-size: 18px; }
+  .body-wrapper .ltn__header-middle-area .header-search-1-form button[type="submit"] { flex-basis: 44px; width: 44px; height: 44px; }
+}

@@ -1,0 +1,124 @@
+.ltn__pagination-area {
+  margin-top: 30px;
+}
+
+.ltn__pagination ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ltn__pagination ul li {
+  margin: 0 5px;
+}
+
+.ltn__pagination ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.ltn__pagination ul li a:hover,
+.ltn__pagination ul li a.active {
+  background-color: #65c178;
+  border-color: #65c178;
+  color: #fff;
+}
+
+.ltn__pagination ul li a.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .ltn__pagination ul li {
+    margin: 0 2px;
+  }
+  
+  .ltn__pagination ul li a {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+}
+
+/* Banner to Category Area Transition */
+.ltn__slider-area {
+  position: relative;
+  margin-bottom: -50px;
+  z-index: 2;
+}
+
+.ltn__category-area {
+  position: relative;
+  z-index: 1;
+  padding-top: 80px;
+  background: linear-gradient(to bottom, #f0f5e6, #e8f0d0) !important;
+}
+
+.ltn__category-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, rgba(240,245,230,0), #f0f5e6) !important;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Override any conflicting styles */
+.ltn__category-area.ltn__primary-bg,
+.ltn__category-area.before-bg-1,
+.ltn__category-area.bg-image,
+.ltn__category-area.bg-overlay-theme-black-5--0 {
+  background: linear-gradient(to bottom, #f0f5e6, #e8f0d0) !important;
+}
+
+/* Product Tab Area Gradient */
+.ltn__product-tab-area {
+  background: linear-gradient(to bottom, #f0f5e6, #e8f0d0) !important;
+  position: relative;
+  z-index: 1;
+}
+
+.ltn__product-tab-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, rgba(240,245,230,0), #f0f5e6) !important;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Footer Background Colors */
+.ltn__footer-color-1 {
+  background-color: var(--ltn__primary-color);
+}
+
+.ltn__footer-color-2 {
+  background-color: var(--section-bg-1);
+}
+
+.ltn__copyright-area {
+  background-color: var(--section-bg-1);
+  border-top: 1px solid var(--border-color-1);
+}
+
+.ltn__copyright-area.section-bg-2 {
+  background-color: var(--ltn__primary-color);
+  border-top: 1px solid var(--border-color-6);
+} 

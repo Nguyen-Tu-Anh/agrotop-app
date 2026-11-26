@@ -1,0 +1,43 @@
+.selectWrapper {
+  display: inline-block;
+  position: relative;
+  width: 220px;
+}
+
+.selectCustom {
+  width: 100%;
+  background: #7bb43d;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 12px 20px;
+  border: 2px solid #a6d672;
+  font-size: 18px;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(123, 180, 61, 0.15);
+  appearance: none;
+  transition: box-shadow 0.2s, border 0.2s;
+  cursor: pointer;
+}
+
+.selectCustom:focus {
+  box-shadow: 0 0 0 3px #a6d672;
+  border-color: #a6d672;
+}
+
+.selectCustom option {
+  background: #7bb43d;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.arrow {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 20px;
+  color: #fff;
+} 

@@ -1,0 +1,22 @@
+.col-lg-2-4 {
+  flex: 0 0 auto;
+  width: 20%;
+}
+
+@media (max-width: 991px) {
+  .col-lg-2-4 {
+    width: 33.333333%;
+  }
+}
+
+@media (max-width: 767px) {
+  .col-lg-2-4 {
+    width: 50%;
+  }
+}
+
+@media (max-width: 575px) {
+  .col-lg-2-4 {
+    width: 100%;
+  }
+} 

@@ -1,0 +1,37 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  variables:
+    GIT_STRATEGY: clone
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm test
+    - npm run lint
+    - npm run build
+    - cp -R public .next/standalone/public
+    - mkdir -p .next/standalone/.next
+    - cp -R .next/static .next/standalone/.next/static
+  artifacts:
+    paths:
+      - .next/standalone/
+  tags:
+    - agrotop
+
+deploy:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: none
+  dependencies:
+    - build
+  script:
+    - test -f .next/standalone/server.js
+    - sudo mkdir -p /datas/agrotop
+    - sudo cp -R .next/standalone/. /datas/agrotop/
+    - sudo chown -R www-data:www-data /datas/agrotop/
+    - sudo systemctl restart agrotop
+  tags:
+    - agrotop
+  when: manual

@@ -1,0 +1,18 @@
+[Unit]
+Description=Agrotop Next.js
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/datas/agrotop
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+EnvironmentFile=/etc/agrotop.env
+ExecStart=/usr/bin/node /datas/agrotop/server.js
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

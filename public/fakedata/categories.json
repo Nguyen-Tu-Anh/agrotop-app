@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Browse all",
+    "image": "/img/icons/icon-img/category-1.png",
+    "shortTitle": "Browse all",
+    "path": "/shop",
+    "path2": "/shop"
+  },
+  {
+    "title": "Vegetables",
+    "image": "/img/icons/icon-img/category-2.png",
+    "shortTitle": "Browse all",
+    "path": "/shop?category=vegetables",
+    "path2": "/shop"
+  },
+  {
+    "title": "Fruits1234",
+    "image": "/img/icons/icon-img/category-3.png",
+    "shortTitle": "Browse all",
+    "path": "/shop?category=fruits",
+    "path2": "/shop"
+  },
+  {
+    "title": "Meat",
+    "image": "/img/icons/icon-img/category-4.png",
+    "shortTitle": "Browse all",
+    "path": "/shop?category=meat",
+    "path2": "/shop"
+  },
+  {
+    "title": "Meat",
+    "image": "/img/icons/icon-img/category-4.png",
+    "shortTitle": "Browse all",
+    "path": "/shop?category=meat",
+    "path2": "/shop"
+  }
+]

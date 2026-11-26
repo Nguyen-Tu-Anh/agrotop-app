@@ -1,0 +1,188 @@
+:root {
+  --motion-fast: 180ms;
+  --motion-base: 280ms;
+  --motion-reveal: 380ms;
+  --motion-image: 420ms;
+  --motion-page: 420ms;
+  --motion-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Only page content enters; navigation, footer and modal layers stay outside.
+   Backwards fill hides the first frame during the short lead-in, then releases
+   the transform after completion so sticky/fixed descendants behave normally. */
+.page-transition {
+  animation: page-enter var(--motion-page) var(--motion-ease) 60ms backwards;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Navigation never waits for a page overlay or an exit animation. */
+.body-wrapper :is(a, button, input, select, textarea) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+  transition-delay: 0s;
+}
+
+.body-wrapper :is(
+  .ltn__utilize, .ltn__utilize-overlay, .sub-menu, .mega-menu,
+  .header-search-1-form, .body-sidebar-icons, .body-sidebar-icons a,
+  .ltn__product-item, .ltn__team-item, .ltn__blog-item,
+  .ltn__category-item, .ltn__contact-address-item, .ltn__service-item,
+  .button-pre-custom, .button-next-custom
+) {
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease);
+  transition-delay: 0s;
+}
+
+.body-wrapper :is(
+  .product-img, .blog-img, .team-img, .ltn__gallery-item-img,
+  .ltn__banner-img, .service-item-img, .ltn__brand-logo-item,
+  [class*="ltn__img-slide-item-"]
+) img {
+  transition: transform var(--motion-image) var(--motion-ease),
+    opacity var(--motion-base) var(--motion-ease);
+}
+
+.body-wrapper .button-pre-custom,
+.body-wrapper .button-next-custom {
+  transition: opacity var(--motion-base) var(--motion-ease),
+    transform var(--motion-base) var(--motion-ease),
+    visibility 0s linear var(--motion-base);
+}
+
+.body-wrapper .testt:hover .button-pre-custom,
+.body-wrapper .testt:hover .button-next-custom {
+  transition-delay: 0s;
+}
+
+/* Visible by default, including before hydration and when JavaScript is off. */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+[data-reveal].reveal-visible {
+  animation: section-enter var(--motion-reveal) var(--motion-ease) both;
+  will-change: opacity, transform;
+}
+
+@keyframes section-enter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.product-enter {
+  animation: product-enter 320ms var(--motion-ease) backwards;
+}
+
+@keyframes product-enter {
+  from { opacity: 0.65; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.product-results {
+  position: relative;
+  min-height: 320px;
+  scroll-margin-top: 140px;
+}
+
+.product-refresh-status {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 12px rgba(7, 28, 31, 0.08);
+  pointer-events: none;
+  animation: content-enter var(--motion-base) var(--motion-ease) both;
+}
+
+/* Replace the template's long, bouncing entrances and staggered delays. */
+.body-wrapper .animated {
+  animation-name: content-enter !important;
+  animation-duration: var(--motion-reveal) !important;
+  animation-delay: 0s !important;
+  animation-timing-function: var(--motion-ease) !important;
+  animation-iteration-count: 1 !important;
+}
+
+.body-wrapper .ltn__slide-animation > * {
+  animation-delay: 0s !important;
+  animation-duration: var(--motion-reveal) !important;
+}
+
+.body-wrapper [class*="ltn__animation-"] {
+  animation: none;
+}
+
+.body-wrapper .ltn__feature-item-2 .ltn__feature-icon span::before,
+.body-wrapper .ltn__feature-item-2 .ltn__feature-icon span::after {
+  transition-duration: var(--motion-base);
+}
+
+@keyframes content-enter {
+  from { opacity: 0.85; }
+  to { opacity: 1; }
+}
+
+.body-wrapper .fade {
+  transition-duration: var(--motion-fast);
+}
+
+.body-wrapper .modal.fade .modal-dialog {
+  transform: translateY(8px);
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+
+.body-wrapper .modal.show .modal-dialog {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .body-wrapper .ltn__product-item:hover .product-img img,
+  .body-wrapper .ltn__blog-item:hover .blog-img img,
+  .body-wrapper .ltn__team-item:hover .team-img img,
+  .body-wrapper .ltn__gallery-item-inner:hover .ltn__gallery-item-img img,
+  .body-wrapper .ltn__banner-item:hover .ltn__banner-img img,
+  .body-wrapper .ltn__service-item-1:hover .service-item-img img,
+  .body-wrapper .ltn__brand-logo-item:hover img,
+  .body-wrapper [class*="ltn__img-slide-item-"]:hover img {
+    transform: scale(1.02);
+  }
+}
+
+@media (hover: none) {
+  .body-wrapper .ltn__product-item:hover .product-img img,
+  .body-wrapper .ltn__blog-item:hover .blog-img img,
+  .body-wrapper .ltn__team-item:hover .team-img img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal].reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+}
